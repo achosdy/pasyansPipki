@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Косынка">
+  <meta name="description" content="Локальная PWA-игра пасьянс Косынка с темами, подсказками, отменой ходов и рекордами.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>Косынка PWA</title>
+</head>
+<body data-theme="classic">
+  <div class="theme-bg" aria-hidden="true"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="topbar">
+      <section class="brand" aria-label="Название игры">
+        <div class="app-icon">♠</div>
+        <div>
+          <h1>Косынка</h1>
+          <p id="themeTagline">Классический пасьянс с локальными темами</p>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Статистика игры">
+        <div class="stat"><span>Ходы</span><strong id="movesCount">0</strong></div>
+        <div class="stat"><span>Рекорд</span><strong id="bestCount">—</strong></div>
+        <div class="stat"><span>Статус</span><strong id="statusText">Игра</strong></div>
+      </section>
+    </header>
+
+    <nav class="toolbar" aria-label="Управление игрой">
+      <label class="theme-picker">
+        <span>Тема</span>
+        <select id="themeSelect" aria-label="Выбор темы"></select>
+      </label>
+      <button id="newGameBtn" type="button">Новая игра</button>
+      <button id="restartBtn" type="button">Начать заново</button>
+      <button id="undoBtn" type="button">Отменить ход</button>
+      <button id="hintBtn" type="button">Подсказка</button>
+      <button id="rulesBtn" type="button">Как играть</button>
+      <button id="installBtn" type="button" class="primary">Скачать / установить</button>
+      <button id="iosBtn" type="button">iPhone</button>
+    </nav>
+
+    <section class="game-wrap" aria-label="Игровое поле">
+      <div class="board" id="board">
+        <div class="top-row" id="topRow"></div>
+        <div class="tableau-row" id="tableauRow"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <section class="modal" id="rulesModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close="rulesModal" aria-label="Закрыть">×</button>
+      <h2 id="rulesTitle">Как играть</h2>
+      <div id="rulesContent"></div>
+    </div>
+  </section>
+
+  <section class="modal" id="installModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close="installModal" aria-label="Закрыть">×</button>
+      <h2 id="installTitle">Установка приложения</h2>
+      <div class="install-grid">
+        <article>
+          <h3>Windows / macOS</h3>
+          <p>Открой сайт в Chrome, Edge или Яндекс Браузере и нажми кнопку «Скачать / установить». Игра установится как PWA-приложение, без exe и без сторонних сервисов.</p>
+        </article>
+        <article>
+          <h3>iPhone / iPad</h3>
+          <ol>
+            <li>Открой сайт в Safari.</li>
+            <li>Нажми кнопку «Поделиться».</li>
+            <li>Выбери «На экран Домой».</li>
+            <li>Нажми «Добавить» — появится иконка приложения.</li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="end-screen" id="endScreen" aria-hidden="true">
+    <div class="end-card">
+      <p class="end-kicker" id="endKicker">Пасьянс завершён</p>
+      <h2 id="endTitle">You won</h2>
+      <p id="endText">Отличная партия!</p>
+      <div class="end-actions">
+        <button type="button" id="endNewBtn">Новая игра</button>
+        <button type="button" id="endCloseBtn">Продолжить смотреть</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
